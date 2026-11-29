@@ -10,7 +10,7 @@ def ensure_model_is_loaded(model: Model) -> None:
         else:
             print(f"Unloading: {loaded_model}")
             unload_model(model=loaded_model)
-    
+
     if model not in loaded_models:
         print(f"Loading: {model}")
         load_model(model=model)

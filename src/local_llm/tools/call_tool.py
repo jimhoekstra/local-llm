@@ -13,7 +13,7 @@ def call_tool(tools: list[Tool], tool_call: ToolCall) -> Message:
         parsed_args = {}
     else:
         parsed_args = json.loads(args)
-    
+
     result = tool_to_call.resolver(**parsed_args)
 
     return Message(

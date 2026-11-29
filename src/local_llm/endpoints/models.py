@@ -21,9 +21,7 @@ def get_loaded_models() -> list[str]:
 
 def load_model(model: str) -> None:
     response = requests.post(
-        url=LOAD_MODEL_URL,
-        json={"model": model},
-        headers={"Connection": "close"}
+        url=LOAD_MODEL_URL, json={"model": model}, headers={"Connection": "close"}
     )
     response.raise_for_status()
     response_json = response.json()
@@ -32,9 +30,7 @@ def load_model(model: str) -> None:
 
 def unload_model(model: str) -> None:
     response = requests.post(
-        url=UNLOAD_MODEL_URL,
-        json={"model": model},
-        headers={"Connection": "close"}
+        url=UNLOAD_MODEL_URL, json={"model": model}, headers={"Connection": "close"}
     )
     response.raise_for_status()
     response_json = response.json()

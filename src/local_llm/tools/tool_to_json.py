@@ -13,7 +13,11 @@ def tool_to_json(tool: Tool) -> dict:
                     arg.name: {
                         "type": arg.type,
                         "description": arg.description,
-                        **(({"items": {"type": arg.items}}) if arg.items is not None else {}),
+                        **(
+                            ({"items": {"type": arg.items}})
+                            if arg.items is not None
+                            else {}
+                        ),
                     }
                     for arg in tool.arguments
                 },

@@ -1,7 +1,7 @@
 [project]
 name = "local-llm"
 version = "0.1.0"
-description = "Add your description here"
+description = "High-level tools for interacting with locally running LLMs using llama.cpp"
 readme = "README.md"
 authors = [
     { name = "Jim Hoekstra" }
@@ -10,6 +10,7 @@ requires-python = ">=3.13"
 dependencies = [
     "pydantic>=2.14.4",
     "requests>=2.34.2",
+    "ruff>=0.17.6",
 ]
 
 [build-system]

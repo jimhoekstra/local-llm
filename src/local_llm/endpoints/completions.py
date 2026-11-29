@@ -18,10 +18,8 @@ def call_chat_completions_endpoint(
         json={
             "model": model,
             "messages": [
-                message.model_dump(
-                    exclude_none=True,
-                    exclude={"reasoning_content"}
-                ) for message in messages
+                message.model_dump(exclude_none=True, exclude={"reasoning_content"})
+                for message in messages
             ],
             "tools": [tool_to_json(tool) for tool in tools],
         },

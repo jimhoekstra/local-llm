@@ -1,17 +1,14 @@
 from typing import Iterable
 
 from local_llm.constants import Model
-from local_llm.models.completions import (
-    Message,
-    Tool,
-    FinishReason,
-    Tool
-)
+from local_llm.models.completions import Message, Tool, FinishReason, Tool
 from local_llm.tools import call_tool
 from local_llm.endpoints.completions import call_chat_completions_endpoint
 
 
-def agent(messages: list[Message], tools: list[Tool], model: Model) -> Iterable[Message]:
+def agent(
+    messages: list[Message], tools: list[Tool], model: Model
+) -> Iterable[Message]:
     finish_reason = FinishReason.NULL
 
     while finish_reason != FinishReason.STOP:
