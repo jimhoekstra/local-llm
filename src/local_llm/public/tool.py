@@ -3,11 +3,16 @@ from typing import Callable
 from local_llm.models.completions import Tool, ToolArgument
 
 
-def build_string_tool_argument(name: str, description: str) -> ToolArgument:
+def build_string_tool_argument(
+    name: str, 
+    description: str, 
+    required: bool = True,
+) -> ToolArgument:
     return ToolArgument(
         name=name,
         description=description,
         type="string",
+        required=required,
     )
 
 
